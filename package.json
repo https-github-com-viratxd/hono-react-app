@@ -1,0 +1,25 @@
+{
+  "name": "hono-react-app",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "types"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm run dev -w client",
+    "dev:server": "npm run dev -w server",
+    "watch": "concurrently \"npm run watch -w client\" \"npm run watch -w server\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "deploy": "npm run deploy -w server"
+  },
+  "devDependencies": {
+    "@rollup/rollup-win32-x64-msvc": "^4.50.1",
+    "concurrently": "^8.2.2",
+    "wrangler": "^3.0.0"
+  },
+  "dependencies": {
+    "lightningcss": "^1.30.1"
+  }
+}
